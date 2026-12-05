@@ -1,0 +1,8 @@
+Flask==3.0.3
+pandas==2.2.2
+numpy==1.26.4
+nltk==3.9.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+fpdf2==2.7.9
+pytest==8.3.3

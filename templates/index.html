@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}AI Final Year Project Selector{% endblock %}
+
+{% block content %}
+<section class="kpi-grid" aria-label="Quick Overview">
+  <div class="kpi-card">
+    <span class="kpi-label">Available Projects</span>
+    <strong class="kpi-value" id="kpiTotalProjects">{{ total_projects }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Project Domains</span>
+    <strong class="kpi-value" id="kpiTotalDomains">{{ domains|length }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Active Student</span>
+    <strong class="kpi-value kpi-small" id="kpiStudentName">Not Selected</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Recommended</span>
+    <strong class="kpi-value" id="kpiRecommendedCount">0</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Highest Match</span>
+    <strong class="kpi-value kpi-small" id="kpiHighestMatch">&mdash;</strong>
+  </div>
+</section>
+
+<div class="workspace-grid">
+  <!-- Left Column: Student Profile Form -->
+  <section class="card form-panel" aria-labelledby="profileHeading">
+    <div class="card-header">
+      <div>
+        <h1 id="profileHeading" class="card-title">Student Profile &amp; Preferences</h1>
+        <p class="card-subtitle">Enter your background and skills to get personalized project matches.</p>
+      </div>
+    </div>
+
+    <div class="sample-loader">
+      <label for="sampleStudentSelect" class="form-label">Quick Load Saved Student</label>
+      <div class="sample-row">
+        <select id="sampleStudentSelect" class="form-control">
+          <option value="">-- Choose a sample student profile --</option>
+          {% for student in sample_students %}
+          <option value="{{ student.student_id }}">{{ student.student_id }} &mdash; {{ student.name }} ({{ student.experience_level }})</option>
+          {% endfor %}
+        </select>
+        <button type="button" id="loadSampleBtn" class="btn btn-secondary">Load</button>
+      </div>
+    </div>
+
+    <form id="studentForm" novalidate>
+      <div id="formErrorBox" class="alert alert-error hidden" role="alert"></div>
+      <div id="formSuccessBox" class="alert alert-success hidden" role="status"></div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="studentId" class="form-label">Student ID <span class="req">*</span></label>
+          <input type="text" id="studentId" name="student_id" class="form-control" placeholder="e.g., DAS015103" value="DAS015103" required />
+        </div>
+        <div class="form-group">
+          <label for="studentName" class="form-label">Full Name <span class="req">*</span></label>
+          <input type="text" id="studentName" name="name" class="form-control" placeholder="e.g., Aarav Sharma" required />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="department" class="form-label">Department <span class="req">*</span></label>
+          <input type="text" id="department" name="department" class="form-control" placeholder="e.g., Computer Science" required />
+        </div>
+        <div class="form-group">
+          <label for="academicYear" class="form-label">Academic Year <span class="req">*</span></label>
+          <select id="academicYear" name="academic_year" class="form-control" required>
+            <option value="Final Year (4th Year)">Final Year (4th Year)</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="Postgraduate / Masters">Postgraduate / Masters</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Domain Interests <span class="req">*</span></label>
+        <div class="domain-checkboxes" id="domainCheckboxes">
+          {% for domain in domains %}
+          <label class="chip-checkbox">
+            <input type="checkbox" name="domain_interest" value="{{ domain }}" />
+            <span>{{ domain }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="technicalSkills" class="form-label">Technical Skills <span class="req">*</span></label>
+        <input type="text" id="technicalSkills" name="technical_skills" class="form-control" placeholder="e.g., Python, Machine Learning, NLP, SQL" />
+        <div class="quick-tags" data-target="technicalSkills">
+          <button type="button" class="tag-add" data-value="Python">+ Python</button>
+          <button type="button" class="tag-add" data-value="Machine Learning">+ Machine Learning</button>
+          <button type="button" class="tag-add" data-value="Natural Language Processing">+ NLP</button>
+          <button type="button" class="tag-add" data-value="Deep Learning">+ Deep Learning</button>
+          <button type="button" class="tag-add" data-value="Data Analysis">+ Data Analysis</button>
+          <button type="button" class="tag-add" data-value="Computer Vision">+ Computer Vision</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="preferredTechnologies" class="form-label">Preferred Technologies</label>
+        <input type="text" id="preferredTechnologies" name="preferred_technologies" class="form-control" placeholder="e.g., Scikit-learn, NLTK, Flask, Pandas, TensorFlow" />
+        <div class="quick-tags" data-target="preferredTechnologies">
+          <button type="button" class="tag-add" data-value="Scikit-learn">+ Scikit-learn</button>
+          <button type="button" class="tag-add" data-value="NLTK">+ NLTK</button>
+          <button type="button" class="tag-add" data-value="Pandas">+ Pandas</button>
+          <button type="button" class="tag-add" data-value="Flask">+ Flask</button>
+          <button type="button" class="tag-add" data-value="TensorFlow">+ TensorFlow</button>
+          <button type="button" class="tag-add" data-value="PyTorch">+ PyTorch</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="personalInterests" class="form-label">Personal &amp; Research Interests</label>
+        <textarea id="personalInterests" name="personal_interests" rows="2" class="form-control" placeholder="Describe topics you enjoy (e.g., chatbots, healthcare analytics, fraud detection)..."></textarea>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="experienceLevel" class="form-label">Experience Level <span class="req">*</span></label>
+          <select id="experienceLevel" name="experience_level" class="form-control">
+            {% for diff in difficulties %}
+            <option value="{{ diff }}" {% if diff == 'Intermediate' %}selected{% endif %}>{{ diff }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="topNSelect" class="form-label">Number of Recommendations</label>
+          <select id="topNSelect" class="form-control">
+            <option value="3">Top 3</option>
+            <option value="5" selected>Top 5</option>
+            <option value="10">Top 10</option>
+            <option value="custom">Custom Count...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group hidden" id="customTopNGroup">
+        <label for="customTopN" class="form-label">Custom Recommendation Count (1-{{ total_projects }})</label>
+        <input type="number" id="customTopN" min="1" max="{{ total_projects }}" value="5" class="form-control" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="recommendBtn" class="btn btn-primary btn-block">
+          Generate Recommendations
+        </button>
+        <button type="button" id="saveProfileBtn" class="btn btn-secondary">
+          Save Profile
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Right Column: Recommendations, Filters, Comparison, Reports -->
+  <section class="results-column">
+    <div class="card">
+      <div class="card-header results-header">
+        <div>
+          <h2 class="card-title">Recommended Projects</h2>
+          <p class="card-subtitle" id="resultsSubtitle">Submit your profile or load a sample student to view ranked TF-IDF matches.</p>
+        </div>
+        <div class="filter-bar">
+          <select id="filterDomain" class="form-control form-control-sm" aria-label="Filter by domain">
+            <option value="All">All Domains</option>
+            {% for domain in domains %}
+            <option value="{{ domain }}">{{ domain }}</option>
+            {% endfor %}
+          </select>
+          <select id="filterDifficulty" class="form-control form-control-sm" aria-label="Filter by difficulty">
+            <option value="All">All Difficulties</option>
+            {% for diff in difficulties %}
+            <option value="{{ diff }}">{{ diff }}</option>
+            {% endfor %}
+          </select>
+          <button type="button" id="applyFiltersBtn" class="btn btn-secondary btn-sm">Apply Filters</button>
+        </div>
+      </div>
+
+      <div id="loadingIndicator" class="loading-box hidden">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Running NLTK preprocessing, TF-IDF vectorization &amp; cosine similarity...</span>
+      </div>
+
+      <div id="resultsErrorBox" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="recommendationsList" class="recommendations-list">
+        <div class="empty-state">
+          <p>No recommendations generated yet. Fill in the student profile on the left or click <strong>Load</strong> on a sample student profile, then click <strong>Generate Recommendations</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Panel (Bonus C) -->
+    <div class="card hidden" id="comparisonCard">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Side-by-Side Project Comparison</h2>
+          <p class="card-subtitle">Comparing selected projects across domain, difficulty, duration, score, and stack.</p>
+        </div>
+        <button type="button" id="clearCompareBtn" class="btn btn-secondary btn-sm">Clear Selection</button>
+      </div>
+      <div class="table-responsive" id="comparisonTableWrap"></div>
+    </div>
+
+    <!-- Recommendation Report Panel -->
+    <div class="card" id="reportCard">
+      <div class="card-header results-header">
+        <div>
+          <h2 class="card-title">Recommendation Report</h2>
+          <p class="card-subtitle">Generate a complete advisory report and export as PDF, CSV, JSON, or TXT.</p>
+        </div>
+        <div class="report-actions">
+          <button type="button" id="generateReportBtn" class="btn btn-primary btn-sm" disabled>Generate Report</button>
+        </div>
+      </div>
+
+      <div id="reportDownloadBar" class="download-bar hidden">
+        <span>Download Report:</span>
+        <a id="dlPdf" class="btn btn-secondary btn-sm" href="#" download>PDF</a>
+        <a id="dlCsv" class="btn btn-secondary btn-sm" href="#" download>CSV</a>
+        <a id="dlJson" class="btn btn-secondary btn-sm" href="#" download>JSON</a>
+        <a id="dlTxt" class="btn btn-secondary btn-sm" href="#" download>TXT</a>
+      </div>
+
+      <div id="reportPreview" class="report-preview hidden"></div>
+    </div>
+
+    <!-- Add New Project Collapsible Section -->
+    <div class="card">
+      <div class="card-header results-header">
+        <div>
+          <h2 class="card-title">Add Custom Project Topic</h2>
+          <p class="card-subtitle">Expand the project catalog in <code>data/projects.json</code> immediately.</p>
+        </div>
+        <button type="button" id="toggleAddProjectBtn" class="btn btn-secondary btn-sm">+ New Project</button>
+      </div>
+      <form id="addProjectForm" class="hidden" novalidate>
+        <div id="addProjectStatus" class="alert hidden"></div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="newProjTitle" class="form-label">Project Title *</label>
+            <input type="text" id="newProjTitle" class="form-control" placeholder="e.g., Smart Campus Energy Optimizer" required />
+          </div>
+          <div class="form-group">
+            <label for="newProjDomain" class="form-label">Domain *</label>
+            <input type="text" id="newProjDomain" class="form-control" placeholder="e.g., Smart City" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="newProjDifficulty" class="form-label">Difficulty *</label>
+            <select id="newProjDifficulty" class="form-control">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate" selected>Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newProjDuration" class="form-label">Estimated Duration *</label>
+            <input type="text" id="newProjDuration" class="form-control" value="12 weeks" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="newProjTech" class="form-label">Technology Stack (comma-separated) *</label>
+          <input type="text" id="newProjTech" class="form-control" placeholder="Python, Pandas, Scikit-learn, Flask" required />
+        </div>
+        <div class="form-group">
+          <label for="newProjDesc" class="form-label">Project Description *</label>
+          <textarea id="newProjDesc" rows="2" class="form-control" placeholder="Describe the project goals, data, and deliverables..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Add Project to Database</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- Project Details Modal -->
+<div id="projectModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="modalTitle" class="modal-title">Project Details</h2>
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+{% endblock %}

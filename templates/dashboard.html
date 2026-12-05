@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard &amp; Analytics &mdash; AI Final Year Project Selector{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1 class="page-title">Project Analytics &amp; Visualization Dashboard</h1>
+    <p class="page-subtitle">Catalog trends, technology distribution, and personalized similarity score insights.</p>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn btn-primary btn-sm">Back to Selector</a>
+</section>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <span class="kpi-label">Total Available Projects</span>
+    <strong class="kpi-value">{{ summary.total_projects }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Available Domains</span>
+    <strong class="kpi-value">{{ summary.total_domains }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Active Student Profile</span>
+    <strong class="kpi-value kpi-small">{{ student.name if student else "None Active" }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Recommended Projects</span>
+    <strong class="kpi-value">{{ recommendations|length }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Highest Matching Project</span>
+    <strong class="kpi-value kpi-small">
+      {% if highest_match %}
+        {{ highest_match.title }} ({{ highest_match.matching_percentage }}%)
+      {% else %}
+        &mdash;
+      {% endif %}
+    </strong>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2 class="card-title">Trend Highlights</h2>
+  </div>
+  <div class="trend-grid">
+    <div class="trend-box">
+      <span class="trend-label">Most Represented Domain</span>
+      <strong>{{ summary.most_popular_domain or "N/A" }}</strong>
+    </div>
+    <div class="trend-box">
+      <span class="trend-label">Most Common Technology</span>
+      <strong>{{ summary.most_common_technology or "N/A" }}</strong>
+    </div>
+    <div class="trend-box">
+      <span class="trend-label">Difficulty Breakdown</span>
+      <strong>
+        Beginner: {{ summary.difficulty_counts.get('Beginner', 0) }} &middot;
+        Intermediate: {{ summary.difficulty_counts.get('Intermediate', 0) }} &middot;
+        Advanced: {{ summary.difficulty_counts.get('Advanced', 0) }}
+      </strong>
+    </div>
+  </div>
+</section>
+
+<section class="charts-grid">
+  <div class="card chart-card">
+    <h2 class="card-title">Projects by Domain</h2>
+    <img src="{{ url_for('api_chart_png', chart_name='domains') }}" alt="Bar chart of projects by domain" class="chart-img" />
+  </div>
+  <div class="card chart-card">
+    <h2 class="card-title">Projects by Difficulty</h2>
+    <img src="{{ url_for('api_chart_png', chart_name='difficulty') }}" alt="Bar chart of projects by difficulty" class="chart-img" />
+  </div>
+  <div class="card chart-card">
+    <h2 class="card-title">Technology Distribution</h2>
+    <img src="{{ url_for('api_chart_png', chart_name='technologies') }}" alt="Bar chart of top technologies" class="chart-img" />
+  </div>
+  <div class="card chart-card">
+    <h2 class="card-title">Recommended Project Similarity Scores</h2>
+    <img src="{{ url_for('api_chart_png', chart_name='similarity') }}" alt="Bar chart of similarity scores" class="chart-img" />
+  </div>
+</section>
+{% endblock %}

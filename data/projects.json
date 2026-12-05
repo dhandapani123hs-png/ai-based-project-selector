@@ -1,0 +1,338 @@
+[
+  {
+    "project_id": "PRJ001",
+    "title": "AI-Powered Mental Health Chatbot",
+    "domain": "Healthcare",
+    "technology_stack": [
+      "Python",
+      "NLTK",
+      "Scikit-learn",
+      "Flask",
+      "TensorFlow",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "difficulty": "Intermediate",
+    "estimated_duration": "12 weeks",
+    "description": "Develop an empathetic conversational AI chatbot that detects user emotional states through natural language processing and sentiment analysis. The system provides supportive coping exercises, mood tracking, and crisis resource referrals through an accessible web chat interface."
+  },
+  {
+    "project_id": "PRJ002",
+    "title": "Predictive Maintenance in Manufacturing",
+    "domain": "Machine Learning",
+    "technology_stack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "XGBoost",
+      "Matplotlib",
+      "Flask"
+    ],
+    "difficulty": "Intermediate",
+    "estimated_duration": "14 weeks",
+    "description": "Build a machine learning pipeline that analyzes industrial sensor telemetry such as vibration, temperature, and pressure to predict equipment failures before they occur. Includes anomaly detection alerts and remaining useful life estimation dashboards."
+  },
+  {
+    "project_id": "PRJ003",
+    "title": "Real-Time Traffic Prediction System",
+    "domain": "Smart City",
+    "technology_stack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "TensorFlow",
+      "Keras",
+      "Scikit-learn",
+      "Flask",
+      "JavaScript"
+    ],
+    "difficulty": "Advanced",
+    "estimated_duration": "16 weeks",
+    "description": "Design a spatio-temporal traffic congestion forecasting system using historical road sensor feeds, weather patterns, and time-series deep learning models. Visualizes predicted bottlenecks and suggests alternate urban commute routes in real time."
+  },
+  {
+    "project_id": "PRJ004",
+    "title": "Fake News Detection with NLP",
+    "domain": "Social Media",
+    "technology_stack": [
+      "Python",
+      "NLTK",
+      "Scikit-learn",
+      "Pandas",
+      "TF-IDF",
+      "Flask",
+      "HTML",
+      "CSS"
+    ],
+    "difficulty": "Beginner",
+    "estimated_duration": "8 weeks",
+    "description": "Create an automated misinformation classifier that evaluates news headlines and article bodies using NLP preprocessing, TF-IDF vectorization, and supervised classification algorithms to flag misleading or fabricated claims with confidence scores."
+  },
+  {
+    "project_id": "PRJ005",
+    "title": "Smart Agriculture IoT Platform",
+    "domain": "Agriculture",
+    "technology_stack": [
+      "Python",
+      "Pandas",
+      "Scikit-learn",
+      "Flask",
+      "SQLite",
+      "MQTT",
+      "Matplotlib",
+      "JavaScript"
+    ],
+    "difficulty": "Intermediate",
+    "estimated_duration": "14 weeks",
+    "description": "Implement a precision farming analytics platform that ingests simulated or real soil moisture, humidity, and temperature sensor streams to recommend optimal irrigation schedules, fertilizer amounts, and crop suitability insights."
+  },
+  {
+    "project_id": "PRJ006",
+    "title": "E-Commerce Recommendation Engine",
+    "domain": "E-Commerce",
+    "technology_stack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "TF-IDF",
+      "Flask",
+      "HTML",
+      "JavaScript"
+    ],
+    "difficulty": "Intermediate",
+    "estimated_duration": "10 weeks",
+    "description": "Build a hybrid product recommendation engine combining content-based filtering and collaborative user-item similarity to personalize online shopping catalogs, improve product discovery, and rank similar items dynamically."
+  },
+  {
+    "project_id": "PRJ007",
+    "title": "Medical Image Classification with CNN",
+    "domain": "Healthcare",
+    "technology_stack": [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "OpenCV",
+      "NumPy",
+      "Matplotlib",
+      "Flask"
+    ],
+    "difficulty": "Advanced",
+    "estimated_duration": "16 weeks",
+    "description": "Train a Convolutional Neural Network to classify radiology scans such as chest X-rays or retinal images for early disease screening. Incorporates Grad-CAM visual explanations so clinicians can inspect highlighted regions of interest."
+  },
+  {
+    "project_id": "PRJ008",
+    "title": "Customer Churn Prediction",
+    "domain": "Data Science",
+    "technology_stack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Matplotlib",
+      "Seaborn",
+      "Flask"
+    ],
+    "difficulty": "Beginner",
+    "estimated_duration": "8 weeks",
+    "description": "Analyze subscription and customer behavioral metrics to identify accounts at high risk of cancellation. Includes exploratory data analysis, feature importance visualization, and retention probability scoring for business teams."
+  },
+  {
+    "project_id": "PRJ009",
+    "title": "Sentiment Analysis on Social Media",
+    "domain": "Social Media",
+    "technology_stack": [
+      "Python",
+      "NLTK",
+      "Pandas",
+      "Scikit-learn",
+      "TF-IDF",
+      "Matplotlib",
+      "Flask"
+    ],
+    "difficulty": "Beginner",
+    "estimated_duration": "8 weeks",
+    "description": "Construct an NLP pipeline that cleans noisy social media posts, hashtags, and abbreviations to classify public opinion into positive, neutral, and negative sentiment trends around products, events, or public topics."
+  },
+  {
+    "project_id": "PRJ010",
+    "title": "Autonomous Driving Object Detection",
+    "domain": "Artificial Intelligence",
+    "technology_stack": [
+      "Python",
+      "PyTorch",
+      "OpenCV",
+      "YOLO",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "difficulty": "Advanced",
+    "estimated_duration": "18 weeks",
+    "description": "Develop a real-time computer vision perception module capable of detecting pedestrians, vehicles, traffic lights, and lane markings from dashcam video streams using deep object detection architectures and bounding-box tracking."
+  },
+  {
+    "project_id": "PRJ011",
+    "title": "Blockchain-Based Supply Chain",
+    "domain": "Blockchain",
+    "technology_stack": [
+      "Python",
+      "Solidity",
+      "Web3.py",
+      "Flask",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "difficulty": "Advanced",
+    "estimated_duration": "16 weeks",
+    "description": "Create a decentralized product provenance tracker using smart contracts and cryptographic verification hashes to record manufacturing, cold-chain transit, and retail handoffs transparently without tampering."
+  },
+  {
+    "project_id": "PRJ012",
+    "title": "Intelligent Tutoring System",
+    "domain": "Education",
+    "technology_stack": [
+      "Python",
+      "NLTK",
+      "Scikit-learn",
+      "Pandas",
+      "Flask",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "difficulty": "Intermediate",
+    "estimated_duration": "12 weeks",
+    "description": "Design an adaptive learning platform that diagnoses student mastery gaps through quiz performance and NLP-based short-answer evaluation, then dynamically sequences personalized study materials and practice problems."
+  },
+  {
+    "project_id": "PRJ013",
+    "title": "Fraud Detection in Banking",
+    "domain": "Finance",
+    "technology_stack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Imbalanced-learn",
+      "Flask",
+      "Matplotlib"
+    ],
+    "difficulty": "Intermediate",
+    "estimated_duration": "12 weeks",
+    "description": "Build an anomaly and classification system for credit card and digital banking transactions that handles severe class imbalance, flags suspicious spending behavior in real time, and minimizes false positives."
+  },
+  {
+    "project_id": "PRJ014",
+    "title": "Energy Consumption Forecasting",
+    "domain": "Smart City",
+    "technology_stack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Matplotlib",
+      "Flask"
+    ],
+    "difficulty": "Beginner",
+    "estimated_duration": "10 weeks",
+    "description": "Forecast household and commercial building electricity demand using historical smart-meter datasets, calendar features, and regression time-series models to support sustainable grid load balancing."
+  },
+  {
+    "project_id": "PRJ015",
+    "title": "Generative AI Art Generator",
+    "domain": "Generative AI",
+    "technology_stack": [
+      "Python",
+      "PyTorch",
+      "Diffusers",
+      "Transformers",
+      "Pillow",
+      "Flask",
+      "JavaScript"
+    ],
+    "difficulty": "Advanced",
+    "estimated_duration": "16 weeks",
+    "description": "Build a local text-to-image and neural style transfer creative studio powered by open-weight diffusion or GAN models, allowing users to control artistic styles, prompts, and visual resolution offline."
+  },
+  {
+    "project_id": "PRJ016",
+    "title": "Automated Essay Grading Assistant",
+    "domain": "Education",
+    "technology_stack": [
+      "Python",
+      "NLTK",
+      "Scikit-learn",
+      "Pandas",
+      "TF-IDF",
+      "Flask",
+      "HTML",
+      "CSS"
+    ],
+    "difficulty": "Beginner",
+    "estimated_duration": "9 weeks",
+    "description": "Develop an NLP assessment tool that evaluates student essays for vocabulary richness, coherence, grammar patterns, and topic relevance, generating rubric-aligned scores and constructive writing feedback."
+  },
+  {
+    "project_id": "PRJ017",
+    "title": "Algorithmic Portfolio Risk Analyzer",
+    "domain": "Finance",
+    "technology_stack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Matplotlib",
+      "Flask"
+    ],
+    "difficulty": "Intermediate",
+    "estimated_duration": "12 weeks",
+    "description": "Create a quantitative financial analysis web tool that computes portfolio volatility, Sharpe ratio, Value at Risk, and clustering-based asset diversification recommendations from historical market datasets."
+  },
+  {
+    "project_id": "PRJ018",
+    "title": "Crop Disease Detection Using Deep Learning",
+    "domain": "Agriculture",
+    "technology_stack": [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "OpenCV",
+      "NumPy",
+      "Flask",
+      "HTML"
+    ],
+    "difficulty": "Intermediate",
+    "estimated_duration": "12 weeks",
+    "description": "Train an image classification model on plant leaf photographs to identify fungal, bacterial, and viral crop diseases early and suggest organic or targeted agricultural treatments to farmers."
+  },
+  {
+    "project_id": "PRJ019",
+    "title": "AI BASED STUDENT",
+    "domain": "EDUCATION",
+    "technology_stack": [
+      "PYTHON",
+      "JAVA",
+      "CSS"
+    ],
+    "difficulty": "Beginner",
+    "estimated_duration": "12 weeks",
+    "description": "KSKHJEQ;OIFHI"
+  },
+  {
+    "project_id": "PRJ020",
+    "title": "STUDENT MANAGEMENT SYSTEM",
+    "domain": "Education/AI",
+    "technology_stack": [
+      "java",
+      "python",
+      "css"
+    ],
+    "difficulty": "Beginner",
+    "estimated_duration": "1 months",
+    "description": "esay and interset"
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "student_id": "DAS015103",
+    "name": "Aarav Sharma",
+    "department": "Computer Science and Engineering",
+    "academic_year": "Final Year (4th Year)",
+    "domain_interest": [
+      "Artificial Intelligence",
+      "Finance",
+      "Healthcare",
+      "Machine Learning",
+      "Social Media"
+    ],
+    "technical_skills": [
+      "Python",
+      "Natural Language Processing",
+      "Machine Learning",
+      "Data Analysis",
+      "Web Development",
+      "Deep Learning"
+    ],
+    "preferred_technologies": [
+      "Python",
+      "NLTK",
+      "Scikit-learn",
+      "Flask",
+      "Pandas",
+      "TensorFlow"
+    ],
+    "personal_interests": "Building conversational AI assistants, analyzing text sentiment, and solving healthcare accessibility problems.",
+    "experience_level": "Beginner"
+  },
+  {
+    "student_id": "DAS015104",
+    "name": "Priya Nair",
+    "department": "Data Science and Analytics",
+    "academic_year": "Final Year (4th Year)",
+    "domain_interest": [
+      "Data Science",
+      "E-Commerce",
+      "Finance",
+      "Generative AI",
+      "Healthcare",
+      "Machine Learning",
+      "Smart City"
+    ],
+    "technical_skills": [
+      "Python",
+      "Statistics",
+      "SQL",
+      "Classification",
+      "Visualization",
+      "Machine Learning",
+      "Natural Language Processing"
+    ],
+    "preferred_technologies": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Matplotlib",
+      "NLTK",
+      "Flask"
+    ],
+    "personal_interests": "Financial anomaly detection, customer behavior modeling, and predictive business analytics.",
+    "experience_level": "Intermediate"
+  },
+  {
+    "student_id": "DAS015105",
+    "name": "Rohan Verma",
+    "department": "Artificial Intelligence and Robotics",
+    "academic_year": "Final Year (4th Year)",
+    "domain_interest": [
+      "Artificial Intelligence",
+      "Generative AI",
+      "Smart City"
+    ],
+    "technical_skills": [
+      "Python",
+      "Deep Learning",
+      "Computer Vision",
+      "Neural Networks"
+    ],
+    "preferred_technologies": [
+      "PyTorch",
+      "OpenCV",
+      "TensorFlow",
+      "NumPy"
+    ],
+    "personal_interests": "Autonomous perception systems, real-time video object detection, and generative image synthesis.",
+    "experience_level": "Advanced"
+  }
+]
